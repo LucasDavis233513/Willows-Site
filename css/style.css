@@ -317,6 +317,25 @@ nav ul li a:hover {
     color: white;
     font-size: 18px;
 }
+.LoadingBackground {
+    /* Padding outside the card */
+    width: 50%;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+
+    /* Padding inside the card */
+    text-align: center;
+    padding-block: 50px;
+    padding-inline: 30px;
+
+    border-radius: 20px;
+
+    background: #000000;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    color: white;
+
+    z-index: 1;
+}
 
 .Hamburger {
     display: none;
