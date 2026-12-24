@@ -55,6 +55,12 @@ function checkContactMethod(checked) {
 document.getElementById('ContactForm').addEventListener('submit', function (event) {
     event.preventDefault();
 
+    // Show overlay and disable form
+    const overlay = document.getElementById('Overlay');
+    const submitButton = this.querySelector('button[type="submit"]');
+    overlay.style.display = 'block';
+    submitButton.disabled = true;
+
     // Get form values
     const firstName = document.getElementById('fstName').value.trim();
     const lastName = document.getElementById('lstName').value.trim();
@@ -91,11 +97,19 @@ document.getElementById('ContactForm').addEventListener('submit', function (even
         ).then(function (response) {
             alert("Thank you! I will get in contact with you as soon as possible!");
             console.log("SUCCESS", response.status, response.text);
-        })
+        }).finally(() => {
+            // Hide overlay and re-enable form after submission
+            overlay.style.display = 'none';
+            submitButton.disabled = false;
+        });
 
         console.log("Form Submission Finished");
     } catch (error) {
         alert(error);
         console.log(error);
+
+        // Hide overlay and re-enable form on error
+        overlay.style.display = 'none';
+        submitButton.disabled = false;
     }
 });
