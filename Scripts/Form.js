@@ -90,17 +90,17 @@ document.getElementById('ContactForm').addEventListener('submit', function (even
             message: message
         };
 
-         emailjs.send(
-             "service_24peva7",
-             "contact_form",
-             templateParams
-         ).then(function (response) {
-             alert("Thank you! I will get in contact with you as soon as possible!");
-             console.log("SUCCESS", response.status, response.text);
-         }).finally(() => {
-            // Hide overlay and re-enable form after submission
-            overlay.style.display = 'none';
-            submitButton.disabled = false;
+        emailjs.send(
+            "service_24peva7",
+            "contact_form",
+            templateParams
+        ).then(function (response) {
+            alert("Thank you! I will get in contact with you as soon as possible!");
+            console.log("SUCCESS", response.status, response.text);
+        }).finally(() => {
+           // Hide overlay and re-enable form after submission
+           overlay.style.display = 'none';
+           submitButton.disabled = false;
         });
 
         console.log("Form Submission Finished");
